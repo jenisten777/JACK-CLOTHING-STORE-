@@ -1,297 +1,133 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JACK CLOTHING | Streetwear</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
+<title>JACK CLOTHING | Streetwear</title><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 html{scroll-behavior:smooth}
+body{background:#111;color:white;font-family:Montserrat,Arial,sans-serif;overflow-x:hidden}
 
-body{
-background:#111;
-color:white;
-font-family:Montserrat,Arial,sans-serif;
-overflow-x:hidden;
-}
-
-:root{
---orange:#ff5b24;
---dark:#111;
---grey:#1b1b1b;
-}
+:root{--orange:#ff5b24;--dark:#111;--grey:#1b1b1b}
 
 header{
-background:#101010;
-padding:20px 6%;
-border-bottom:1px solid #333;
-position:sticky;
-top:0;
-z-index:100;
+background:#101010;padding:20px 6%;border-bottom:1px solid #333;
+position:sticky;top:0;z-index:100;
 }
 
-nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:12px;
-}
-
-.logo{
-font-size:25px;
-font-weight:900;
-letter-spacing:2px;
-}
-
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--orange)}
-
-nav a{
-color:white;
-text-decoration:none;
-margin-left:16px;
-font-size:12px;
-font-weight:800;
-}
-
+nav a{color:white;text-decoration:none;margin-left:16px;font-size:12px;font-weight:800}
 nav a:hover{color:var(--orange)}
 
 .hero{
-min-height:520px;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:50px 15px;
-position:relative;
-overflow:hidden;
-background:
-linear-gradient(90deg,#000c,#0008),
-url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=1400')
-center/cover;
+min-height:520px;display:flex;align-items:center;justify-content:center;
+text-align:center;padding:50px 15px;position:relative;overflow:hidden;
+background:linear-gradient(90deg,#000c,#0008),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=1400') center/cover;
 }
 
 .hero:before{
-content:"";
-position:absolute;
-width:300px;
-height:300px;
-background:var(--orange);
-filter:blur(130px);
-opacity:.3;
+content:"";position:absolute;width:300px;height:300px;
+background:var(--orange);filter:blur(130px);opacity:.3;
 animation:glow 4s infinite alternate;
 }
 
-.hero-content{
-position:relative;
-z-index:2;
-animation:appear 1.2s ease;
-}
-
-.hero .tag{
-color:var(--orange);
-letter-spacing:5px;
-font-weight:800;
-font-size:12px;
-}
-
-.hero h1{
-font-size:clamp(45px,9vw,100px);
-font-weight:900;
-line-height:1;
-margin:25px 0;
-}
-
-.hero h1 span{
-color:var(--orange);
-}
-
-.hero p{
-color:#ddd;
-letter-spacing:2px;
-}
+.hero-content{position:relative;z-index:2;animation:appear 1.2s ease}
+.hero .tag{color:var(--orange);letter-spacing:5px;font-weight:800;font-size:12px}
+.hero h1{font-size:clamp(45px,9vw,100px);font-weight:900;line-height:1;margin:25px 0}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#ddd;letter-spacing:2px}
 
 .btn{
-display:inline-block;
-background:var(--orange);
-color:white;
-padding:15px 32px;
-border:0;
-text-decoration:none;
-font-weight:900;
-margin-top:30px;
-cursor:pointer;
-transition:.3s;
+display:inline-block;background:var(--orange);color:white;padding:15px 32px;
+border:0;text-decoration:none;font-weight:900;margin-top:30px;
+cursor:pointer;transition:.3s;
 }
 
-.btn:hover{
-background:white;
-color:black;
-transform:scale(1.07);
-}
+.btn:hover{background:white;color:black;transform:scale(1.07)}
 
-.marquee{
-background:var(--orange);
-color:black;
-padding:15px 0;
-overflow:hidden;
-white-space:nowrap;
-font-weight:900;
-font-size:17px;
-}
+.marquee{background:var(--orange);color:black;padding:15px 0;overflow:hidden;white-space:nowrap;font-weight:900;font-size:17px}
+.marquee div{display:inline-block;animation:move 18s linear infinite}
 
-.marquee div{
-display:inline-block;
-animation:move 18s linear infinite;
-}
-
-.section{
-max-width:1200px;
-margin:60px auto;
-padding:15px;
-}
-
-.title{
-text-align:center;
-font-size:30px;
-font-weight:900;
-margin-bottom:35px;
-}
-
+.section{max-width:1200px;margin:60px auto;padding:15px}
+.title{text-align:center;font-size:30px;font-weight:900;margin-bottom:35px}
 .title span{color:var(--orange)}
 
-.products{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:22px;
-}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
 
 .card{
-background:#1b1b1b;
-border:1px solid #333;
-overflow:hidden;
-border-radius:8px;
-transition:.4s;
-opacity:0;
-transform:translateY(30px);
+background:#1b1b1b;border:1px solid #333;overflow:hidden;
+border-radius:8px;transition:.4s;opacity:0;transform:translateY(30px);
 }
 
-.card.show{
-opacity:1;
-transform:translateY(0);
-}
-
-.card:hover{
-transform:translateY(-10px) scale(1.02);
-border-color:var(--orange);
-box-shadow:0 15px 35px #ff5b2430;
-}
-
-.card img{
-width:100%;
-height:270px;
-object-fit:contain;
-background:white;
-transition:.4s;
-}
-
-.card:hover img{
-transform:scale(1.04);
-}
-
+.card.show{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-10px) scale(1.02);border-color:var(--orange);box-shadow:0 15px 35px #ff5b2430}
+.card img{width:100%;height:270px;object-fit:contain;background:white;transition:.4s}
+.card:hover img{transform:scale(1.04)}
 .card-info{padding:18px}
-
-.card-info h3{
-font-size:16px;
-margin-bottom:10px;
-}
-
-.price{
-color:var(--orange);
-font-size:25px;
-font-weight:900;
-margin:15px 0;
-}
+.card-info h3{font-size:16px;margin-bottom:10px}
+.price{color:var(--orange);font-size:25px;font-weight:900;margin:15px 0}
 
 select{
-width:100%;
-padding:12px;
-background:#292929;
-color:white;
-border:1px solid #555;
-margin:10px 0;
+width:100%;padding:12px;background:#292929;color:white;
+border:1px solid #555;margin:10px 0;
 }
 
 .card button{
-width:100%;
-padding:13px;
-background:var(--orange);
-color:white;
-border:0;
-font-weight:900;
-cursor:pointer;
-transition:.3s;
+width:100%;padding:13px;background:var(--orange);color:white;
+border:0;font-weight:900;cursor:pointer;transition:.3s;
 }
 
-.card button:hover{
-background:white;
-color:black;
-}
+.card button:hover{background:white;color:black}
 
 .cart{
-background:#1b1b1b;
-padding:25px;
-text-align:center;
-border:1px solid #444;
-border-radius:10px;
+background:#1b1b1b;padding:25px;text-align:center;
+border:1px solid #444;border-radius:10px;
 }
 
-.cart-item{
-padding:15px;
-border-bottom:1px solid #444;
-line-height:2;
+.cart-item{padding:15px;border-bottom:1px solid #444;line-height:2}
+.remove{background:#b22;color:white;padding:7px 15px;border:0;cursor:pointer}
+
+.customer-form{
+max-width:550px;margin:35px auto 15px;text-align:left;
 }
 
-.remove{
-background:#b22;
-color:white;
-padding:7px 15px;
-border:0;
-cursor:pointer;
+.customer-form h3{
+color:var(--orange);margin-bottom:20px;text-align:center;
+font-size:20px;
+}
+
+.customer-form label{
+display:block;font-size:12px;font-weight:800;margin:15px 0 7px;
+}
+
+.customer-form input,
+.customer-form textarea{
+width:100%;padding:14px;background:#292929;
+border:1px solid #555;color:white;border-radius:5px;
+font-family:Montserrat,sans-serif;font-size:14px;
+outline:none;
+}
+
+.customer-form input:focus,
+.customer-form textarea:focus{border-color:var(--orange)}
+
+.customer-form textarea{height:100px;resize:vertical}
+
+.checkout-btn{
+width:100%;margin-top:20px;
 }
 
 footer{
-text-align:center;
-padding:45px 15px;
-background:#080808;
-border-top:1px solid #333;
-color:#aaa;
-line-height:2;
+text-align:center;padding:45px 15px;background:#080808;
+border-top:1px solid #333;color:#aaa;line-height:2;
 }
 
-footer strong{
-color:var(--orange);
-font-size:22px;
-}
+footer strong{color:var(--orange);font-size:22px}
 
-@keyframes move{
-from{transform:translateX(0)}
-to{transform:translateX(-50%)}
-}
-
-@keyframes glow{
-from{transform:translate(-150px,-50px)}
-to{transform:translate(150px,50px)}
-}
-
-@keyframes appear{
-from{opacity:0;transform:translateY(35px)}
-to{opacity:1;transform:translateY(0)}
-}
+@keyframes move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes glow{from{transform:translate(-150px,-50px)}to{transform:translate(150px,50px)}}
+@keyframes appear{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
 
 @media(max-width:600px){
 header{padding:15px 4%}
@@ -301,12 +137,7 @@ nav a{font-size:10px;margin-left:7px}
 .card img{height:230px}
 .title{font-size:23px}
 }
-</style>
-</head>
-
-<body>
-
-<header>
+</style></head><body><header>
 <nav>
 <div class="logo">JACK<span>.</span>CLOTHING</div>
 <div>
@@ -315,46 +146,44 @@ nav a{font-size:10px;margin-left:7px}
 <a href="#cart">CART (<span id="count">0</span>)</a>
 </div>
 </nav>
-</header>
-
-<section class="hero" id="home">
+</header><section class="hero" id="home">
 <div class="hero-content">
 <p class="tag">WELCOME TO THE STREET</p>
 <h1>OWN YOUR<br><span>STYLE.</span></h1>
 <p>PREMIUM MEN'S STREETWEAR COLLECTION</p>
 <a href="#shop" class="btn">SHOP COLLECTION →</a>
 </div>
-</section>
-
-<div class="marquee">
+</section><div class="marquee">
 <div>
 JACK CLOTHING ✦ STREET STYLE ✦ PREMIUM COLLECTION ✦ OWN YOUR STYLE ✦ JACK CLOTHING ✦ STREET STYLE ✦ PREMIUM COLLECTION ✦ OWN YOUR STYLE ✦
 </div>
-</div>
-
-<section class="section" id="shop">
+</div><section class="section" id="shop">
 <h2 class="title">THE <span>COLLECTION</span></h2>
 <div class="products" id="products"></div>
-</section>
+</section><section class="section cart" id="cart"><h2 class="title">YOUR <span>CART</span></h2><div id="cartitems">Your cart is empty.</div><h3 id="total">Total: ₹0</h3><div class="customer-form"><h3>CUSTOMER DETAILS</h3><label>Full Name *</label>
+<input type="text" id="customerName" placeholder="Enter your full name">
 
-<section class="section cart" id="cart">
-<h2 class="title">YOUR <span>CART</span></h2>
-<div id="cartitems">Your cart is empty.</div>
-<h3 id="total">Total: ₹0</h3>
-<br>
-<button class="btn" onclick="checkout()">ORDER ON WHATSAPP</button>
-</section>
+<label>Mobile Number *</label>
+<input type="tel" id="customerPhone" placeholder="Enter 10 digit mobile number" maxlength="10">
 
-<footer>
+<label>Delivery Address *</label>
+
+<textarea id="customerAddress" placeholder="House No, Street, Area, City, District"></textarea><label>Pincode *</label>
+<input type="text" id="customerPincode" placeholder="Enter 6 digit pincode" maxlength="6">
+
+<button class="btn checkout-btn" onclick="checkout()">
+ORDER ON WHATSAPP →
+</button></div>
+</section><footer>
 <strong>JACK CLOTHING</strong><br>
 PREMIUM MEN'S STREETWEAR<br>
 OWN YOUR STYLE. OWN YOUR CONFIDENCE.<br>
 © 2026 JACK CLOTHING
-</footer>
+</footer><script>
 
-<script>
+const WHATSAPP_NUMBER="919344911332";
 
-const productsData = [
+const productsData=[
 {name:"Football Jersey 1",image:"images/jersey1.jpg"},
 {name:"Football Jersey 2",image:"images/jersey2.jpg"},
 {name:"Football Jersey 3",image:"images/jersey3.jpg"},
@@ -409,7 +238,6 @@ ADD TO CART +
 });
 
 observeCards();
-
 }
 
 function observeCards(){
@@ -445,7 +273,6 @@ price:PRICE
 });
 
 updateCart();
-
 alert("Added to Cart Successfully!");
 
 }
@@ -495,26 +322,57 @@ alert("Your cart is empty!");
 return;
 }
 
-let message="Hello JACK CLOTHING STORE!\n";
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+const address=document.getElementById("customerAddress").value.trim();
+const pincode=document.getElementById("customerPincode").value.trim();
+
+if(!name||!phone||!address||!pincode){
+alert("Please fill all customer details!");
+return;
+}
+
+if(!/^[6-9]\d{9}$/.test(phone)){
+alert("Please enter a valid 10 digit Indian mobile number!");
+return;
+}
+
+if(!/^\d{6}$/.test(pincode)){
+alert("Please enter a valid 6 digit pincode!");
+return;
+}
+
+let message="🛍️ NEW ORDER - JACK CLOTHING\n\n";
+
+message+="👤 CUSTOMER DETAILS\n";
+message+="Name: "+name+"\n";
+message+="Mobile: "+phone+"\n";
+message+="Address: "+address+"\n";
+message+="Pincode: "+pincode+"\n\n";
+
+message+="📦 ORDER DETAILS\n";
+
 let total=0;
 
-cart.forEach(item=>{
-message+=item.name+" | Size: "+item.size+" | ₹"+item.price+"\n";
+cart.forEach((item,index)=>{
+message+=(index+1)+". "+item.name+
+" | Size: "+item.size+
+" | Price: ₹"+item.price+"\n";
 total+=item.price;
 });
 
-message+="Total: ₹"+total;
+message+="\nTotal Items: "+cart.length;
+message+="\nTotal Amount: ₹"+total;
 
-window.open(
-"https://wa.me/919344911332?text="+encodeURIComponent(message),
-"_blank"
-);
+message+="\n\nThank you for choosing JACK CLOTHING!";
+
+const whatsappURL="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+
+window.open(whatsappURL,"_blank");
 
 }
 
 displayProducts();
 
-</script>
-
-</body>
+</script></body>
 </html>
