@@ -4,38 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JACK CLOTHING STORE</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#090909;color:white;font-family:Arial,sans-serif}
-header{background:#111;padding:18px;border-bottom:2px solid #d6b66b;position:sticky;top:0;z-index:10}
-nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{color:#d6b66b;font-size:24px;font-weight:bold}
+header{background:#111;padding:18px;border-bottom:2px solid #d6b66b}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{color:#d6b66b;font-size:23px;font-weight:bold}
 nav a{color:white;text-decoration:none;margin:8px}
-.hero{min-height:350px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:linear-gradient(#0009,#0009),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1400') center/cover}
-.hero h1{font-size:42px;margin:15px}
+.hero{text-align:center;padding:65px 15px;background:#171717}
+.hero h1{font-size:38px;margin:15px}
 .hero span{color:#d6b66b}
-.btn{background:#d6b66b;color:black;border:0;padding:13px 22px;font-weight:bold;cursor:pointer;margin-top:12px}
-.section{max-width:1200px;margin:40px auto;padding:20px}
-.title{text-align:center;margin-bottom:25px}
-.title h2{color:#d6b66b;margin-bottom:10px}
-#search{display:block;width:100%;max-width:400px;margin:20px auto;padding:13px;background:#171717;color:white;border:1px solid #d6b66b}
-.categories{display:flex;justify-content:center;gap:10px;margin-bottom:25px;flex-wrap:wrap}
-.categories button{background:#171717;color:white;border:1px solid #d6b66b;padding:10px 20px;cursor:pointer}
+.btn{background:#d6b66b;color:black;border:0;padding:12px 20px;font-weight:bold;cursor:pointer}
+.section{max-width:1200px;margin:35px auto;padding:15px}
+.title{text-align:center;margin-bottom:25px;color:#d6b66b}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#171717;border:1px solid #333;overflow:hidden}
-.card img{width:100%;height:280px;object-fit:contain;background:white}
+.card{background:#171717;border:1px solid #444;overflow:hidden}
+.card img{width:100%;height:270px;object-fit:contain;background:white}
 .card-info{padding:15px}
-.card-info h3{margin-bottom:10px}
-.price{color:#d6b66b;font-size:22px;margin:14px 0}
+.card-info h3{margin-bottom:12px}
+.price{color:#d6b66b;font-size:23px;margin:12px 0}
+select{width:100%;padding:11px;background:#222;color:white;border:1px solid #d6b66b;margin:10px 0}
 .card button{width:100%;padding:12px;background:#d6b66b;border:0;font-weight:bold;cursor:pointer}
-.cart{background:#171717;border:1px solid #d6b66b;text-align:center;padding:25px}
-.cart-item{padding:12px;border-bottom:1px solid #444}
-.remove{background:#a22;color:white;border:0;padding:6px 10px;margin-left:10px}
-.about{text-align:center;background:#151515;padding:40px 20px;line-height:1.8}
-.about h2,footer strong{color:#d6b66b}
-footer{text-align:center;background:#050505;padding:30px;color:#aaa}
-@media(max-width:600px){.hero h1{font-size:32px}nav{justify-content:center}.logo{width:100%;text-align:center}}
+.cart{background:#171717;padding:25px;text-align:center;border:1px solid #d6b66b}
+.cart-item{padding:12px;border-bottom:1px solid #555}
+.remove{background:#a22;color:white;padding:6px;border:0}
+footer{text-align:center;padding:30px;background:#050505;color:#d6b66b}
 </style>
 </head>
 
@@ -47,107 +40,98 @@ footer{text-align:center;background:#050505;padding:30px;color:#aaa}
 <div>
 <a href="#home">HOME</a>
 <a href="#shop">SHOP</a>
-<a href="#about">ABOUT</a>
 <a href="#cart">CART (<span id="count">0</span>)</a>
 </div>
 </nav>
 </header>
 
 <section class="hero" id="home">
-<div>
-<p>THE NEW MEN'S COLLECTION</p>
-<h1>STYLE YOUR <span>LEGACY</span></h1>
-<p>Premium Fashion. Timeless Style.</p>
-<a href="#shop" class="btn">SHOP NOW</a>
-</div>
+<p>PREMIUM MEN'S COLLECTION</p>
+<h1>JACK <span>CLOTHING STORE</span></h1>
+<p>Wear Your Confidence</p>
+<br>
+<a href="#shop"><button class="btn">SHOP NOW</button></a>
 </section>
 
 <section class="section" id="shop">
-<div class="title">
-<h2>FOOTBALL JERSEY COLLECTION</h2>
-<p>Discover Your Favourite Jerseys</p>
-</div>
-
-<input id="search" placeholder="Search Jerseys..." oninput="searchProducts()">
-
-<div class="categories">
-<button onclick="filterProducts('All')">All</button>
-<button onclick="filterProducts('Football Jersey')">Football Jerseys</button>
-</div>
-
+<h2 class="title">FOOTBALL JERSEY COLLECTION</h2>
 <div class="products" id="products"></div>
 </section>
 
-<section class="about" id="about">
-<h2>ABOUT JACK CLOTHING</h2>
-<p>JACK CLOTHING brings you premium men's fashion.</p>
-<p>Discover stylish football jerseys and more.</p>
-<p>WEAR YOUR CONFIDENCE.</p>
-</section>
-
 <section class="section cart" id="cart">
-<h2 style="color:#d6b66b">YOUR SHOPPING CART</h2>
+<h2 class="title">YOUR CART</h2>
 <div id="cartitems">Your cart is empty.</div>
 <h3 id="total">Total: ₹0</h3>
-<button class="btn" onclick="checkout()">ORDER NOW</button>
+<br>
+<button class="btn" onclick="checkout()">ORDER ON WHATSAPP</button>
 </section>
 
 <footer>
-<p><strong>JACK CLOTHING STORE</strong></p>
-<p>Premium Men's Fashion</p>
-<p>© 2026 JACK CLOTHING. All Rights Reserved.</p>
+JACK CLOTHING STORE<br>
+Premium Men's Fashion
 </footer>
 
 <script>
 const productsData = [
-{name:"Football Jersey 1",category:"Football Jersey",price:999,image:"images/jersey1.jpg"},
-{name:"Football Jersey 2",category:"Football Jersey",price:999,image:"images/jersey2.jpg"},
-{name:"Football Jersey 3",category:"Football Jersey",price:999,image:"images/jersey3.jpg"},
-{name:"Football Jersey 4",category:"Football Jersey",price:999,image:"images/jersey4.jpg"},
-{name:"Football Jersey 5",category:"Football Jersey",price:999,image:"images/jersey5.jpg"},
-{name:"Football Jersey 6",category:"Football Jersey",price:999,image:"images/jersey6.jpg"},
-{name:"Football Jersey 7",category:"Football Jersey",price:999,image:"images/jersey7.jpg"},
-{name:"Football Jersey 8",category:"Football Jersey",price:999,image:"images/jersey8.jpg"},
-{name:"Football Jersey 9",category:"Football Jersey",price:999,image:"images/jersey9.jpg"},
-{name:"Football Jersey 10",category:"Football Jersey",price:999,image:"images/jersey10.jpg"}
+{name:"Football Jersey 1",image:"images/jersey1.jpg"},
+{name:"Football Jersey 2",image:"images/jersey2.jpg"},
+{name:"Football Jersey 3",image:"images/jersey3.jpg"},
+{name:"Football Jersey 4",image:"images/jersey4.jpg"},
+{name:"Football Jersey 5",image:"images/jersey5.jpg"},
+{name:"Football Jersey 6",image:"images/jersey6.jpg"},
+{name:"Football Jersey 7",image:"images/jersey7.jpg"},
+{name:"Football Jersey 8",image:"images/jersey8.jpg"},
+{name:"Football Jersey 9",image:"images/jersey9.jpg"},
+{name:"Football Jersey 10",image:"images/jersey10.jpg"}
 ];
 
+const PRICE = 350;
 let cart = [];
 
-function displayProducts(data){
+function displayProducts(){
 const area=document.getElementById("products");
 area.innerHTML="";
 
-data.forEach(p=>{
+productsData.forEach((p,index)=>{
 area.innerHTML+=`
 <div class="card">
-<img src="${p.image}" alt="${p.name}" onerror="this.alt='Image not found: ${p.image}'">
+<img src="${p.image}" alt="${p.name}">
 <div class="card-info">
 <h3>${p.name}</h3>
-<p>${p.category}</p>
-<div class="price">₹${p.price}</div>
-<button onclick="addCart('${p.name}',${p.price})">ADD TO CART</button>
+<div class="price">₹${PRICE}</div>
+
+<label>Select Size:</label>
+<select id="size${index}">
+<option value="">Choose Size</option>
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+<option>XXL</option>
+</select>
+
+<button onclick="addCart(${index})">ADD TO CART</button>
 </div>
 </div>`;
 });
 }
 
-function filterProducts(category){
-const result=category==="All"
-?productsData
-:productsData.filter(p=>p.category===category);
-displayProducts(result);
+function addCart(index){
+const size=document.getElementById("size"+index).value;
+
+if(!size){
+alert("Please select a size!");
+return;
 }
 
-function searchProducts(){
-const value=document.getElementById("search").value.toLowerCase();
-const result=productsData.filter(p=>p.name.toLowerCase().includes(value));
-displayProducts(result);
-}
+cart.push({
+name:productsData[index].name,
+size:size,
+price:PRICE
+});
 
-function addCart(name,price){
-cart.push({name,price});
 updateCart();
+alert("Added to Cart Successfully!");
 }
 
 function removeCart(index){
@@ -157,6 +141,7 @@ updateCart();
 
 function updateCart(){
 document.getElementById("count").innerText=cart.length;
+
 const area=document.getElementById("cartitems");
 let total=0;
 
@@ -166,9 +151,12 @@ area.innerHTML="Your cart is empty.";
 area.innerHTML="";
 cart.forEach((item,index)=>{
 total+=item.price;
+
 area.innerHTML+=`
 <div class="cart-item">
-${item.name} - ₹${item.price}
+${item.name}<br>
+Size: ${item.size}<br>
+Price: ₹${item.price}<br>
 <button class="remove" onclick="removeCart(${index})">REMOVE</button>
 </div>`;
 });
@@ -183,20 +171,20 @@ alert("Your cart is empty!");
 return;
 }
 
-let message="Hello JACK CLOTHING STORE! I want to order:%0A";
+let message="Hello JACK CLOTHING STORE!%0A";
 let total=0;
 
 cart.forEach(item=>{
-message+=item.name+" - ₹"+item.price+"%0A";
+message+=item.name+" | Size: "+item.size+" | ₹"+item.price+"%0A";
 total+=item.price;
 });
 
 message+="Total: ₹"+total;
+
 window.open("https://wa.me/919344911332?text="+message,"_blank");
 }
 
-// IMPORTANT: Show products when website opens
-displayProducts(productsData);
+displayProducts();
 </script>
 
 </body>
