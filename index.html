@@ -1,44 +1,472 @@
-function checkout(){
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-if(cart.length===0){
-    alert("Your cart is empty!");
-    return;
+<title>JACK CLOTHING STORE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-let name = prompt("Enter Your Name:");
-if(!name) return;
+body {
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-let mobile = prompt("Enter Your Mobile Number:");
-if(!mobile) return;
+header {
+    background: #111;
+    padding: 20px;
+    border-bottom: 2px solid #d6b66b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
-let address = prompt("Enter Your Full Delivery Address:");
-if(!address) return;
+nav {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-let pincode = prompt("Enter Your Pincode:");
-if(!pincode) return;
+.logo {
+    color: #d6b66b;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-let total = cart.reduce((sum,p)=>sum+Number(p.price),0);
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+}
 
-let message = "🛍️ NEW ORDER - JACK CLOTHING STORE\n\n";
+.hero {
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(90deg,#000d,#0008),
+    url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1400')
+    center/cover;
+}
 
-message += "Name: " + name + "\n";
-message += "Mobile: " + mobile + "\n";
-message += "Address: " + address + "\n";
-message += "Pincode: " + pincode + "\n\n";
+.hero h1 {
+    font-size: 48px;
+    margin: 15px 0;
+}
 
-message += "ORDER DETAILS\n\n";
+.hero span {
+    color: #d6b66b;
+}
 
-cart.forEach((p,i)=>{
-    message += (i+1)+". "+p.name+" - ₹"+p.price+"\n";
+.btn {
+    background: #d6b66b;
+    color: black;
+    border: none;
+    padding: 13px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.section {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.title h2 {
+    color: #d6b66b;
+    font-size: 30px;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.categories button {
+    background: #171717;
+    color: white;
+    border: 1px solid #d6b66b;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.categories button:hover {
+    background: #d6b66b;
+    color: black;
+}
+
+#search {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 13px;
+    background: #171717;
+    color: white;
+    border: 1px solid #d6b66b;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #171717;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    background: white;
+}
+
+.card-info {
+    padding: 18px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #d6b66b;
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+.card button {
+    width: 100%;
+    padding: 12px;
+    background: #d6b66b;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: white;
+}
+
+.cart {
+    background: #171717;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid #d6b66b;
+}
+
+.cart-item {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+}
+
+.remove {
+    background: #a22;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.about {
+    background: #151515;
+    padding: 50px 20px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.about h2 {
+    color: #d6b66b;
+    margin-bottom: 15px;
+}
+
+footer {
+    background: #050505;
+    padding: 35px;
+    text-align: center;
+    color: #aaa;
+}
+
+footer strong {
+    color: #d6b66b;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">JACK CLOTHING</div>
+
+<div>
+<a href="#home">HOME</a>
+<a href="#shop">SHOP</a>
+<a href="#about">ABOUT</a>
+<a href="#cart">🛒 CART (<span id="count">0</span>)</a>
+</div>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div>
+<p>THE NEW MEN'S COLLECTION</p>
+<h1>STYLE YOUR <span>LEGACY</span></h1>
+<p>Premium Fashion. Timeless Style.</p>
+<a href="#shop" class="btn">SHOP NOW</a>
+</div>
+</section>
+
+<section class="section" id="shop">
+
+<div class="title">
+<h2>FOOTBALL JERSEY COLLECTION</h2>
+<p>Discover Your Favourite Jerseys</p>
+</div>
+
+<input
+id="search"
+placeholder="Search Jerseys..."
+oninput="searchProducts()"
+>
+
+<div class="categories">
+<button onclick="filterProducts('All')">All</button>
+<button onclick="filterProducts('Football Jersey')">Football Jerseys</button>
+</div>
+
+<div class="products" id="products"></div>
+
+</section>
+
+<section class="about" id="about">
+<h2>ABOUT JACK CLOTHING</h2>
+<p>
+JACK CLOTHING brings you premium men's fashion.
+<br>
+Discover stylish football jerseys and more.
+<br>
+WEAR YOUR CONFIDENCE.
+</p>
+</section>
+
+<section class="section cart" id="cart">
+
+<h2 style="color:#d6b66b">YOUR SHOPPING CART</h2>
+
+<div id="cartitems">
+Your cart is empty.
+</div>
+
+<h3 id="total">Total: ₹0</h3>
+
+<button class="btn" onclick="checkout()">
+ORDER NOW
+</button>
+
+</section>
+
+<footer>
+<p><strong>JACK CLOTHING STORE</strong></p>
+<p>Premium Men's Fashion</p>
+<p>© 2026 JACK CLOTHING. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const productsData = [
+
+{
+name:"Football Jersey 1",
+category:"Football Jersey",
+price:999,
+image:"images/jersey1.jpg"
+},
+
+{
+name:"Football Jersey 2",
+category:"Football Jersey",
+price:999,
+image:"images/jersey2.jpg"
+},
+
+{
+name:"Football Jersey 3",
+category:"Football Jersey",
+price:999,
+image:"images/jersey3.jpg"
+},
+
+{
+name:"Football Jersey 4",
+category:"Football Jersey",
+price:999,
+image:"images/jersey4.jpg"
+},
+
+{
+name:"Football Jersey 5",
+category:"Football Jersey",
+price:999,
+image:"images/jersey5.jpg"
+},
+
+{
+name:"Football Jersey 6",
+category:"Football Jersey",
+price:999,
+image:"images/jersey6.jpg"
+},
+
+{
+name:"Football Jersey 7",
+category:"Football Jersey",
+price:999,
+image:"images/jersey7.jpg"
+},
+
+{
+name:"Football Jersey 8",
+category:"Football Jersey",
+price:999,
+image:"images/jersey8.jpg"
+},
+
+{
+name:"Football Jersey 9",
+category:"Football Jersey",
+price:999,
+image:"images/jersey9.jpg"
+},
+
+{
+name:"Football Jersey 10",
+category:"Football Jersey",
+price:999,
+image:"images/jersey10.jpg"
+}
+
+];
+
+let cart = [];
+
+function displayProducts(data) {
+
+const area = document.getElementById("products");
+
+area.innerHTML = "";
+
+data.forEach((p) => {
+
+area.innerHTML += `
+
+<div class="card">
+
+<img src="${p.image}" alt="${p.name}">
+
+<div class="card-info">
+
+<h3>${p.name}</h3>
+
+<p>${p.category}</p>
+
+<div class="price">₹${p.price}</div>
+
+<button onclick="addCart('${p.name}',${p.price})">
+ADD TO CART
+</button>
+
+</div>
+</div>
+
+`;
+
 });
 
-message += "\nTotal Amount: ₹"+total;
-message += "\n\nPlease confirm my order.";
+}
 
-let phone = "919344911332";
+function filterProducts(category) {
 
-let url = "https://api.whatsapp.com/send?phone="+phone+"&text="+encodeURIComponent(message);
+let result = category === "All"
+? productsData
+: productsData.filter(p => p.category === category);
 
-window.open(url,"_blank");
+displayProducts(result);
 
 }
+
+function searchProducts() {
+
+let value = document.getElementById("search").value.toLowerCase();
+
+let result = productsData.filter(p =>
+p.name.toLowerCase().includes(value)
+);
+
+displayProducts(result);
+
+}
+
+function addCart(name,price) {
+
+cart.push({name,price});
+
+updateCart();
+
+}
+
+function updateCart() {
+
+document.getElementById("count").innerText = cart.length;
+
+let area = document.getElementById("cartitems");
+
+let total = 0;
+
+if(cart.length === 0) {
+
+area.innerHTML = "Your cart is empty
