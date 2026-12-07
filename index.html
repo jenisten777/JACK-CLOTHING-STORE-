@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JACK CLOTHING | Premium Store</title>
+<title>JACK CLOTHING | Streetwear</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -13,15 +13,22 @@
 html{scroll-behavior:smooth}
 
 body{
-background:#080808;
+background:#111;
 color:white;
 font-family:Montserrat,Arial,sans-serif;
+overflow-x:hidden;
+}
+
+:root{
+--orange:#ff5b24;
+--dark:#111;
+--grey:#1b1b1b;
 }
 
 header{
-background:#080808;
+background:#101010;
 padding:20px 6%;
-border-bottom:1px solid #c9a44c;
+border-bottom:1px solid #333;
 position:sticky;
 top:0;
 z-index:100;
@@ -32,89 +39,130 @@ display:flex;
 justify-content:space-between;
 align-items:center;
 flex-wrap:wrap;
-gap:15px;
+gap:12px;
 }
 
 .logo{
 font-size:25px;
 font-weight:900;
 letter-spacing:2px;
-color:#e5c36c;
 }
+
+.logo span{color:var(--orange)}
 
 nav a{
 color:white;
 text-decoration:none;
-margin-left:15px;
-font-size:13px;
-font-weight:700;
+margin-left:16px;
+font-size:12px;
+font-weight:800;
 }
 
-nav a:hover{color:#e5c36c}
+nav a:hover{color:var(--orange)}
 
 .hero{
-min-height:470px;
+min-height:520px;
 display:flex;
 align-items:center;
 justify-content:center;
 text-align:center;
-padding:60px 15px;
+padding:50px 15px;
+position:relative;
+overflow:hidden;
 background:
-linear-gradient(#0009,#000c),
-url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1400')
+linear-gradient(90deg,#000c,#0008),
+url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=1400')
 center/cover;
 }
 
-.hero p{
-letter-spacing:4px;
-color:#e5c36c;
-font-size:13px;
+.hero:before{
+content:"";
+position:absolute;
+width:300px;
+height:300px;
+background:var(--orange);
+filter:blur(130px);
+opacity:.3;
+animation:glow 4s infinite alternate;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+animation:appear 1.2s ease;
+}
+
+.hero .tag{
+color:var(--orange);
+letter-spacing:5px;
+font-weight:800;
+font-size:12px;
 }
 
 .hero h1{
-font-size:clamp(38px,7vw,75px);
+font-size:clamp(45px,9vw,100px);
 font-weight:900;
-margin:20px 0;
+line-height:1;
+margin:25px 0;
 }
 
-.hero span{color:#e5c36c}
+.hero h1 span{
+color:var(--orange);
+}
 
-.hero .sub{
-color:white;
+.hero p{
+color:#ddd;
 letter-spacing:2px;
 }
 
 .btn{
 display:inline-block;
-background:linear-gradient(135deg,#f5dc91,#bd9137);
-color:black;
+background:var(--orange);
+color:white;
+padding:15px 32px;
 border:0;
-padding:14px 30px;
-font-weight:900;
-cursor:pointer;
 text-decoration:none;
-margin-top:25px;
-border-radius:3px;
+font-weight:900;
+margin-top:30px;
+cursor:pointer;
+transition:.3s;
 }
 
 .btn:hover{
-transform:scale(1.05);
+background:white;
+color:black;
+transform:scale(1.07);
+}
+
+.marquee{
+background:var(--orange);
+color:black;
+padding:15px 0;
+overflow:hidden;
+white-space:nowrap;
+font-weight:900;
+font-size:17px;
+}
+
+.marquee div{
+display:inline-block;
+animation:move 18s linear infinite;
 }
 
 .section{
 max-width:1200px;
-margin:55px auto;
+margin:60px auto;
 padding:15px;
 }
 
 .title{
 text-align:center;
+font-size:30px;
+font-weight:900;
 margin-bottom:35px;
-font-size:28px;
-letter-spacing:2px;
 }
 
-.title span{color:#e5c36c}
+.title span{color:var(--orange)}
 
 .products{
 display:grid;
@@ -123,17 +171,24 @@ gap:22px;
 }
 
 .card{
-background:#151515;
+background:#1b1b1b;
 border:1px solid #333;
 overflow:hidden;
-border-radius:7px;
-transition:.3s;
+border-radius:8px;
+transition:.4s;
+opacity:0;
+transform:translateY(30px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
 }
 
 .card:hover{
-transform:translateY(-8px);
-border-color:#e5c36c;
-box-shadow:0 10px 30px #d6b66b20;
+transform:translateY(-10px) scale(1.02);
+border-color:var(--orange);
+box-shadow:0 15px 35px #ff5b2430;
 }
 
 .card img{
@@ -141,18 +196,23 @@ width:100%;
 height:270px;
 object-fit:contain;
 background:white;
+transition:.4s;
+}
+
+.card:hover img{
+transform:scale(1.04);
 }
 
 .card-info{padding:18px}
 
 .card-info h3{
 font-size:16px;
-margin-bottom:12px;
+margin-bottom:10px;
 }
 
 .price{
-color:#e5c36c;
-font-size:24px;
+color:var(--orange);
+font-size:25px;
 font-weight:900;
 margin:15px 0;
 }
@@ -160,28 +220,34 @@ margin:15px 0;
 select{
 width:100%;
 padding:12px;
-background:#222;
+background:#292929;
 color:white;
-border:1px solid #bd9137;
+border:1px solid #555;
 margin:10px 0;
 }
 
 .card button{
 width:100%;
 padding:13px;
-background:linear-gradient(135deg,#f5dc91,#bd9137);
+background:var(--orange);
+color:white;
 border:0;
 font-weight:900;
 cursor:pointer;
-border-radius:3px;
+transition:.3s;
+}
+
+.card button:hover{
+background:white;
+color:black;
 }
 
 .cart{
-background:#151515;
+background:#1b1b1b;
 padding:25px;
 text-align:center;
-border:1px solid #bd9137;
-border-radius:8px;
+border:1px solid #444;
+border-radius:10px;
 }
 
 .cart-item{
@@ -191,7 +257,7 @@ line-height:2;
 }
 
 .remove{
-background:#a22;
+background:#b22;
 color:white;
 padding:7px 15px;
 border:0;
@@ -200,22 +266,40 @@ cursor:pointer;
 
 footer{
 text-align:center;
-padding:40px 15px;
-background:#050505;
-border-top:1px solid #bd9137;
+padding:45px 15px;
+background:#080808;
+border-top:1px solid #333;
 color:#aaa;
 line-height:2;
 }
 
-footer strong{color:#e5c36c}
+footer strong{
+color:var(--orange);
+font-size:22px;
+}
+
+@keyframes move{
+from{transform:translateX(0)}
+to{transform:translateX(-50%)}
+}
+
+@keyframes glow{
+from{transform:translate(-150px,-50px)}
+to{transform:translate(150px,50px)}
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(35px)}
+to{opacity:1;transform:translateY(0)}
+}
 
 @media(max-width:600px){
-header{padding:16px 4%}
+header{padding:15px 4%}
 .logo{font-size:19px}
-nav a{font-size:11px;margin-left:7px}
-.hero{min-height:380px}
+nav a{font-size:10px;margin-left:7px}
+.hero{min-height:420px}
 .card img{height:230px}
-.title{font-size:22px}
+.title{font-size:23px}
 }
 </style>
 </head>
@@ -224,7 +308,7 @@ nav a{font-size:11px;margin-left:7px}
 
 <header>
 <nav>
-<div class="logo">JACK CLOTHING</div>
+<div class="logo">JACK<span>.</span>CLOTHING</div>
 <div>
 <a href="#home">HOME</a>
 <a href="#shop">SHOP</a>
@@ -234,16 +318,22 @@ nav a{font-size:11px;margin-left:7px}
 </header>
 
 <section class="hero" id="home">
-<div>
-<p>WELCOME TO JACK CLOTHING</p>
-<h1>WEAR YOUR<br><span>CONFIDENCE.</span></h1>
-<p class="sub">PREMIUM MEN'S COLLECTION</p>
-<a href="#shop" class="btn">EXPLORE COLLECTION</a>
+<div class="hero-content">
+<p class="tag">WELCOME TO THE STREET</p>
+<h1>OWN YOUR<br><span>STYLE.</span></h1>
+<p>PREMIUM MEN'S STREETWEAR COLLECTION</p>
+<a href="#shop" class="btn">SHOP COLLECTION →</a>
 </div>
 </section>
 
+<div class="marquee">
+<div>
+JACK CLOTHING ✦ STREET STYLE ✦ PREMIUM COLLECTION ✦ OWN YOUR STYLE ✦ JACK CLOTHING ✦ STREET STYLE ✦ PREMIUM COLLECTION ✦ OWN YOUR STYLE ✦
+</div>
+</div>
+
 <section class="section" id="shop">
-<h2 class="title">FOOTBALL <span>JERSEY COLLECTION</span></h2>
+<h2 class="title">THE <span>COLLECTION</span></h2>
 <div class="products" id="products"></div>
 </section>
 
@@ -256,9 +346,9 @@ nav a{font-size:11px;margin-left:7px}
 </section>
 
 <footer>
-<strong>JACK CLOTHING STORE</strong><br>
-Premium Men's Fashion<br>
-Wear Your Confidence.<br>
+<strong>JACK CLOTHING</strong><br>
+PREMIUM MEN'S STREETWEAR<br>
+OWN YOUR STYLE. OWN YOUR CONFIDENCE.<br>
 © 2026 JACK CLOTHING
 </footer>
 
@@ -277,8 +367,8 @@ const productsData = [
 {name:"Football Jersey 10",image:"images/jersey10.jpg"}
 ];
 
-const PRICE = 350;
-let cart = [];
+const PRICE=350;
+let cart=[];
 
 function displayProducts(){
 
@@ -310,12 +400,31 @@ area.innerHTML+=`
 </select>
 
 <button onclick="addCart(${index})">
-ADD TO CART
+ADD TO CART +
 </button>
 
 </div>
 </div>`;
 
+});
+
+observeCards();
+
+}
+
+function observeCards(){
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.1});
+
+document.querySelectorAll(".card").forEach(card=>{
+observer.observe(card);
 });
 
 }
