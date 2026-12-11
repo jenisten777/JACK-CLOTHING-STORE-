@@ -3,19 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JACK CLOTHING | Streetwear Culture</title>
+
+<title>JACK CLOTHING | Premium Streetwear</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
 :root{
---bg:#09090d;
---card:#171720;
---purple:#a855f7;
---green:#c6ff00;
---white:#fff;
+--bg:#080808;
+--card:#171717;
+--gold:#d4af37;
+--lightgold:#f5d76e;
+--red:#8b0000;
+--white:#ffffff;
 }
 
 html{scroll-behavior:smooth}
@@ -27,24 +33,33 @@ font-family:Montserrat,sans-serif;
 overflow-x:hidden;
 }
 
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
+a{
+text-decoration:none;
+color:inherit;
+}
+
+button{
+font-family:inherit;
+cursor:pointer;
+}
 
 body:before{
 content:"";
 position:fixed;
 inset:0;
-background-image:radial-gradient(#ffffff12 1px,transparent 1px);
+background-image:radial-gradient(#d4af3715 1px,transparent 1px);
 background-size:25px 25px;
 pointer-events:none;
 z-index:-1;
 }
 
+/* LOADER */
+
 .loader{
 position:fixed;
 inset:0;
 z-index:9999;
-background:#09090d;
+background:#080808;
 display:flex;
 justify-content:center;
 align-items:center;
@@ -54,9 +69,10 @@ animation:loaderOut .6s ease 1.5s forwards;
 
 .loader h1{
 font-family:Anton,sans-serif;
-font-size:55px;
-letter-spacing:3px;
-color:var(--green);
+font-size:60px;
+letter-spacing:5px;
+color:var(--gold);
+text-shadow:0 0 25px #d4af3780;
 }
 
 .loader p{
@@ -69,13 +85,15 @@ margin-top:15px;
 to{opacity:0;visibility:hidden}
 }
 
+/* HEADER */
+
 header{
 position:sticky;
 top:0;
 z-index:100;
-background:#09090deF;
+background:#080808ed;
 backdrop-filter:blur(15px);
-border-bottom:1px solid #ffffff15;
+border-bottom:1px solid #d4af3740;
 padding:17px 6%;
 }
 
@@ -92,7 +110,25 @@ font-size:27px;
 letter-spacing:2px;
 }
 
-.logo span{color:var(--green)}
+.logo .dot{
+color:var(--gold);
+}
+
+.cross-symbol{
+color:var(--gold);
+font-size:32px;
+display:inline-block;
+margin-right:8px;
+text-shadow:
+2px 2px 0 #8a6d20,
+4px 4px 0 #5c4510,
+0 0 15px #ffd70080;
+transition:.4s;
+}
+
+.cross-symbol:hover{
+transform:rotate(5deg) scale(1.2);
+}
 
 .nav-links{
 display:flex;
@@ -103,9 +139,14 @@ align-items:center;
 .nav-links a{
 font-size:11px;
 font-weight:900;
+transition:.3s;
 }
 
-.nav-links a:hover{color:var(--green)}
+.nav-links a:hover{
+color:var(--gold);
+}
+
+/* HERO */
 
 .hero{
 min-height:650px;
@@ -116,9 +157,10 @@ text-align:center;
 position:relative;
 overflow:hidden;
 padding:80px 15px;
+
 background:
-radial-gradient(ellipse at 15% 30%,#7825b855,transparent 45%),
-radial-gradient(ellipse at 85% 70%,#b4e90025,transparent 40%);
+radial-gradient(ellipse at 15% 30%,#8b000040,transparent 45%),
+radial-gradient(ellipse at 85% 70%,#d4af3725,transparent 40%);
 }
 
 .orb{
@@ -126,27 +168,40 @@ position:absolute;
 width:240px;
 height:240px;
 border-radius:50%;
-background:linear-gradient(135deg,#a855f7,#c6ff00);
-filter:blur(2px);
-opacity:.14;
+background:linear-gradient(135deg,#d4af37,#8b0000);
+filter:blur(3px);
+opacity:.15;
 animation:float 7s ease-in-out infinite;
 }
 
-.orb.one{top:10%;left:5%}
-.orb.two{bottom:5%;right:5%;animation-delay:2s}
-
-@keyframes float{
-50%{transform:translateY(-45px) rotate(180deg)}
+.orb.one{
+top:10%;
+left:5%;
 }
 
-.hero-content{position:relative;z-index:2}
+.orb.two{
+bottom:5%;
+right:5%;
+animation-delay:2s;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-45px) rotate(180deg);
+}
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
 
 .hero-tag{
 display:inline-block;
 padding:10px 18px;
-border:1px solid var(--green);
+border:1px solid var(--gold);
 border-radius:30px;
-color:var(--green);
+color:var(--gold);
 font-size:10px;
 font-weight:900;
 letter-spacing:4px;
@@ -159,14 +214,14 @@ line-height:.85;
 margin:30px 0;
 letter-spacing:2px;
 transform:rotate(-3deg);
-text-shadow:7px 7px 0 #a855f7;
+text-shadow:7px 7px 0 #8b0000;
 }
 
 .hero h1 span{
 display:block;
-color:var(--green);
--webkit-text-stroke:1px var(--green);
-text-shadow:7px 7px 0 #a855f7;
+color:var(--gold);
+-webkit-text-stroke:1px var(--gold);
+text-shadow:7px 7px 0 #8b0000;
 }
 
 .hero p{
@@ -175,26 +230,31 @@ letter-spacing:4px;
 font-weight:800;
 }
 
+/* BUTTON */
+
 .btn{
 display:inline-block;
 margin-top:32px;
-background:var(--green);
-color:#09090d;
+background:linear-gradient(135deg,#f5d76e,#b8860b);
+color:#080808;
 padding:17px 30px;
 font-weight:900;
 font-size:12px;
 border-radius:5px;
 transition:.3s;
+border:1px solid var(--gold);
 }
 
 .btn:hover{
 transform:translateY(-6px) rotate(-2deg);
-box-shadow:7px 7px 0 var(--purple);
+box-shadow:7px 7px 0 var(--red);
 }
 
+/* MARQUEE */
+
 .marquee{
-background:var(--green);
-color:#09090d;
+background:var(--gold);
+color:#080808;
 padding:16px 0;
 overflow:hidden;
 white-space:nowrap;
@@ -211,6 +271,8 @@ animation:move 25s linear infinite;
 to{transform:translateX(-50%)}
 }
 
+/* SECTIONS */
+
 .section{
 max-width:1250px;
 margin:85px auto;
@@ -225,7 +287,11 @@ letter-spacing:2px;
 margin-bottom:40px;
 }
 
-.title span{color:var(--green)}
+.title span{
+color:var(--gold);
+}
+
+/* SEARCH */
 
 .search-box{
 max-width:500px;
@@ -236,13 +302,17 @@ margin:0 auto 30px;
 width:100%;
 padding:16px;
 border-radius:8px;
-background:#171720;
+background:#171717;
 color:white;
-border:1px solid #444;
+border:1px solid #665321;
 outline:none;
 }
 
-.search-box input:focus{border-color:var(--green)}
+.search-box input:focus{
+border-color:var(--gold);
+}
+
+/* CATEGORIES */
 
 .categories{
 display:flex;
@@ -254,8 +324,8 @@ margin-bottom:35px;
 
 .category-btn{
 padding:11px 20px;
-border:1px solid #444;
-background:#171720;
+border:1px solid #665321;
+background:#171717;
 color:white;
 border-radius:30px;
 font-size:11px;
@@ -264,19 +334,21 @@ font-weight:900;
 
 .category-btn.active,
 .category-btn:hover{
-background:var(--green);
+background:var(--gold);
 color:black;
-border-color:var(--green);
+border-color:var(--gold);
 }
 
 .trending-label{
 text-align:center;
-color:var(--purple);
+color:var(--gold);
 letter-spacing:5px;
 font-weight:900;
 font-size:11px;
 margin-bottom:25px;
 }
+
+/* PRODUCTS */
 
 .products{
 display:grid;
@@ -286,8 +358,8 @@ perspective:1000px;
 }
 
 .card{
-background:linear-gradient(145deg,#20202d,#111118);
-border:1px solid #ffffff15;
+background:linear-gradient(145deg,#222,#101010);
+border:1px solid #d4af3730;
 border-radius:13px;
 overflow:hidden;
 position:relative;
@@ -303,8 +375,8 @@ transform:translateY(0);
 
 .card:hover{
 transform:translateY(-12px) rotateX(4deg) rotateY(-3deg);
-border-color:var(--green);
-box-shadow:0 20px 40px #a855f730;
+border-color:var(--gold);
+box-shadow:0 20px 40px #d4af3730;
 }
 
 .image-box{
@@ -320,13 +392,15 @@ object-fit:contain;
 transition:.5s;
 }
 
-.card:hover img{transform:scale(1.09)}
+.card:hover img{
+transform:scale(1.09);
+}
 
 .badge{
 position:absolute;
 top:12px;
 left:12px;
-background:var(--purple);
+background:var(--red);
 color:white;
 padding:8px 12px;
 font-size:9px;
@@ -346,9 +420,13 @@ color:white;
 font-size:20px;
 }
 
-.wishlist-btn.active{color:#ff4c79}
+.wishlist-btn.active{
+color:#ff4c79;
+}
 
-.card-info{padding:18px}
+.card-info{
+padding:18px;
+}
 
 .card-info h3{
 font-size:14px;
@@ -358,16 +436,16 @@ margin-bottom:10px;
 .price{
 font-family:Anton,sans-serif;
 font-size:29px;
-color:var(--green);
+color:var(--gold);
 margin:15px 0;
 }
 
 select{
 width:100%;
 padding:12px;
-background:#20202b;
+background:#202020;
 color:white;
-border:1px solid #555;
+border:1px solid #665321;
 border-radius:5px;
 margin-bottom:12px;
 }
@@ -376,7 +454,7 @@ margin-bottom:12px;
 width:100%;
 padding:14px;
 border:0;
-background:var(--green);
+background:linear-gradient(135deg,#f5d76e,#b8860b);
 color:black;
 font-weight:900;
 border-radius:5px;
@@ -384,25 +462,29 @@ transition:.3s;
 }
 
 .add-btn:hover{
-background:var(--purple);
+background:var(--red);
 color:white;
 }
+
+/* SIZE GUIDE */
 
 .size-guide{
 display:block;
 margin:30px auto;
 padding:13px 25px;
-border:1px solid var(--green);
+border:1px solid var(--gold);
 background:transparent;
-color:var(--green);
+color:var(--gold);
 border-radius:5px;
 font-weight:800;
 }
 
 .size-guide:hover{
-background:var(--green);
+background:var(--gold);
 color:black;
 }
+
+/* MODAL */
 
 .modal{
 display:none;
@@ -415,18 +497,22 @@ justify-content:center;
 padding:20px;
 }
 
-.modal.active{display:flex}
+.modal.active{
+display:flex;
+}
 
 .modal-content{
-background:#171720;
-border:1px solid var(--green);
+background:#171717;
+border:1px solid var(--gold);
 padding:30px;
 width:100%;
 max-width:450px;
 border-radius:10px;
 }
 
-.modal-content h2{color:var(--green)}
+.modal-content h2{
+color:var(--gold);
+}
 
 .modal-content table{
 width:100%;
@@ -449,9 +535,11 @@ color:white;
 font-size:25px;
 }
 
+/* CART */
+
 .cart{
-background:#15151e;
-border:1px solid #ffffff20;
+background:#151515;
+border:1px solid #d4af3740;
 border-radius:12px;
 padding:35px 20px;
 text-align:center;
@@ -464,11 +552,13 @@ line-height:2;
 }
 
 .remove{
-background:#c33;
+background:var(--red);
 color:white;
 border:0;
 padding:8px 15px;
 }
+
+/* CUSTOMER FORM */
 
 .customer-form{
 max-width:550px;
@@ -477,7 +567,7 @@ text-align:left;
 }
 
 .customer-form h3{
-color:var(--green);
+color:var(--gold);
 text-align:center;
 margin-bottom:20px;
 }
@@ -493,14 +583,16 @@ margin:15px 0 7px;
 .customer-form textarea{
 width:100%;
 padding:14px;
-background:#20202b;
+background:#202020;
 color:white;
-border:1px solid #444;
+border:1px solid #665321;
 border-radius:5px;
 font-family:inherit;
 }
 
-.customer-form textarea{height:100px}
+.customer-form textarea{
+height:100px;
+}
 
 .checkout-btn{
 width:100%;
@@ -508,11 +600,13 @@ border:0;
 cursor:pointer;
 }
 
+/* FOOTER */
+
 footer{
-background:#050508;
+background:#050505;
 padding:55px 15px;
 text-align:center;
-border-top:1px solid #ffffff20;
+border-top:1px solid #d4af3740;
 color:#aaa;
 line-height:2.3;
 }
@@ -520,9 +614,32 @@ line-height:2.3;
 footer strong{
 font-family:Anton,sans-serif;
 font-size:40px;
-color:var(--green);
+color:var(--gold);
 letter-spacing:4px;
 }
+
+.footer-cross{
+font-size:48px;
+color:var(--gold);
+display:block;
+margin-bottom:12px;
+text-shadow:
+3px 3px 0 #795d16,
+5px 5px 0 #4d390c,
+0 0 18px #ffd70080;
+animation:crossGlow 3s ease-in-out infinite;
+}
+
+@keyframes crossGlow{
+50%{
+text-shadow:
+3px 3px 0 #795d16,
+5px 5px 0 #4d390c,
+0 0 28px #ffd700;
+}
+}
+
+/* TOP BUTTON */
 
 .top-btn{
 position:fixed;
@@ -531,7 +648,7 @@ right:20px;
 height:45px;
 width:45px;
 border-radius:50%;
-background:var(--green);
+background:var(--gold);
 border:0;
 font-size:22px;
 opacity:0;
@@ -544,11 +661,15 @@ opacity:1;
 pointer-events:auto;
 }
 
+/* MOBILE */
+
 @media(max-width:600px){
 
 header{padding:14px 4%}
 
 .logo{font-size:20px}
+
+.cross-symbol{font-size:25px}
 
 .nav-links{gap:11px}
 
@@ -558,9 +679,15 @@ header{padding:14px 4%}
 
 .hero h1{font-size:85px}
 
-.hero-tag{font-size:9px;letter-spacing:2px}
+.hero-tag{
+font-size:9px;
+letter-spacing:2px;
+}
 
-.hero p{font-size:10px;letter-spacing:2px}
+.hero p{
+font-size:10px;
+letter-spacing:2px;
+}
 
 .title{font-size:34px}
 
@@ -577,12 +704,19 @@ gap:12px;
 
 .price{font-size:23px}
 
-.add-btn{font-size:10px;padding:12px 5px}
+.add-btn{
+font-size:10px;
+padding:12px 5px;
+}
 
 }
 
 @media(prefers-reduced-motion:reduce){
-*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+*{
+animation:none!important;
+transition:none!important;
+scroll-behavior:auto!important;
+}
 }
 </style>
 </head>
@@ -596,30 +730,44 @@ gap:12px;
 
 <header>
 <nav>
-<div class="logo">JACK<span>.</span>CLUB</div>
+
+<div class="logo">
+<span class="cross-symbol">✝</span>JACK<span class="dot">.</span>CLUB
+</div>
+
 <div class="nav-links">
 <a href="#home">HOME</a>
 <a href="#shop">SHOP</a>
 <a href="#wishlist">♡ <span id="wishCount">0</span></a>
 <a href="#cart">CART (<span id="count">0</span>)</a>
 </div>
+
 </nav>
 </header>
 
 <section class="hero" id="home">
+
 <div class="orb one"></div>
 <div class="orb two"></div>
+
 <div class="hero-content">
-<div class="hero-tag">WELCOME TO THE STREET CULTURE</div>
+
+<div class="hero-tag">
+WELCOME TO THE STREET CULTURE
+</div>
+
 <h1>OWN YOUR<span>VIBE.</span></h1>
+
 <p>NOT JUST CLOTHES. IT'S YOUR ATTITUDE.</p>
+
 <a href="#shop" class="btn">SHOP THE DROP ↗</a>
+
 </div>
 </section>
 
 <div class="marquee">
 <div>
-JACK CLOTHING ✦ NO RULES ✦ JUST STYLE ✦ STREET CULTURE ✦ OWN YOUR VIBE ✦ JACK CLOTHING ✦ NO RULES ✦ JUST STYLE ✦ STREET CULTURE ✦ OWN YOUR VIBE ✦
+JACK CLOTHING ✦ PREMIUM STYLE ✦ STREET CULTURE ✦ OWN YOUR VIBE ✦ JACK CLOTHING ✦ PREMIUM STYLE ✦ STREET CULTURE ✦ OWN YOUR VIBE ✦
 </div>
 </div>
 
@@ -632,13 +780,20 @@ JACK CLOTHING ✦ NO RULES ✦ JUST STYLE ✦ STREET CULTURE ✦ OWN YOUR VIBE �
 </div>
 
 <div class="categories">
+
 <button class="category-btn active" onclick="filterCategory('All',this)">ALL</button>
+
 <button class="category-btn" onclick="filterCategory('Jersey',this)">JERSEY</button>
+
 <button class="category-btn" onclick="filterCategory('T-Shirt',this)">T-SHIRTS</button>
+
 <button class="category-btn" onclick="filterCategory('Shirt',this)">SHIRTS</button>
+
 </div>
 
-<div class="trending-label">✦ THE STREETWEAR EDIT ✦</div>
+<div class="trending-label">
+✦ THE STREETWEAR EDIT ✦
+</div>
 
 <div class="products" id="products"></div>
 
@@ -647,17 +802,23 @@ JACK CLOTHING ✦ NO RULES ✦ JUST STYLE ✦ STREET CULTURE ✦ OWN YOUR VIBE �
 </section>
 
 <section class="section" id="wishlist">
+
 <h2 class="title">YOUR <span>FAVES ♡</span></h2>
+
 <div class="products" id="wishlistProducts"></div>
+
 </section>
 
 <section class="section cart" id="cart">
+
 <h2 class="title">YOUR <span>BAG.</span></h2>
 
 <div id="cartitems">Your cart is empty.</div>
+
 <h3 id="total">Total: ₹0</h3>
 
 <div class="customer-form">
+
 <h3>DELIVERY DETAILS</h3>
 
 <label>Full Name *</label>
@@ -672,14 +833,21 @@ JACK CLOTHING ✦ NO RULES ✦ JUST STYLE ✦ STREET CULTURE ✦ OWN YOUR VIBE �
 <label>Pincode *</label>
 <input type="text" id="customerPincode" maxlength="6" placeholder="6 digit pincode">
 
-<button class="btn checkout-btn" onclick="checkout()">ORDER ON WHATSAPP ↗</button>
+<button class="btn checkout-btn" onclick="checkout()">
+ORDER ON WHATSAPP ↗
+</button>
+
 </div>
 </section>
 
 <div class="modal" id="sizeModal" onclick="if(event.target===this)closeSizeGuide()">
+
 <div class="modal-content">
+
 <button class="close-modal" onclick="closeSizeGuide()">×</button>
+
 <h2>SIZE GUIDE</h2>
+
 <table>
 <tr><th>Size</th><th>Chest (inches)</th></tr>
 <tr><td>S</td><td>36</td></tr>
@@ -688,23 +856,33 @@ JACK CLOTHING ✦ NO RULES ✦ JUST STYLE ✦ STREET CULTURE ✦ OWN YOUR VIBE �
 <tr><td>XL</td><td>42</td></tr>
 <tr><td>XXL</td><td>44</td></tr>
 </table>
+
 </div>
 </div>
 
 <footer>
+
+<span class="footer-cross">✝</span>
+
 <strong>JACK CLOTHING</strong><br>
+
 STREETWEAR CULTURE<br>
+
 NOT JUST CLOTHES. IT'S YOUR ATTITUDE.<br>
+
 © 2026 JACK CLOTHING
+
 </footer>
 
 <button class="top-btn" id="topBtn" onclick="scrollToTop()">↑</button>
 
 <script>
+
 const WHATSAPP_NUMBER="919344911332";
 const PRICE=350;
 
 const productsData=[
+
 {name:"Football Jersey 1",image:"images/jersey1.jpg",category:"Jersey"},
 {name:"Football Jersey 2",image:"images/jersey2.jpg",category:"Jersey"},
 {name:"Football Jersey 3",image:"images/jersey3.jpg",category:"Jersey"},
@@ -715,190 +893,371 @@ const productsData=[
 {name:"Football Jersey 8",image:"images/jersey8.jpg",category:"Jersey"},
 {name:"Football Jersey 9",image:"images/jersey9.jpg",category:"Jersey"},
 {name:"Football Jersey 10",image:"images/jersey10.jpg",category:"Jersey"}
+
 ];
 
 let cart=JSON.parse(localStorage.getItem("jackCart")||"[]");
 let wishlist=JSON.parse(localStorage.getItem("jackWishlist")||"[]");
+
 let currentCategory="All";
 let searchText="";
 
 function saveData(){
+
 localStorage.setItem("jackCart",JSON.stringify(cart));
+
 localStorage.setItem("jackWishlist",JSON.stringify(wishlist));
+
 }
 
 function productCard(p){
+
 const index=productsData.indexOf(p);
+
 const active=wishlist.includes(index);
 
 return `
+
 <div class="card">
+
 <div class="image-box">
+
 <img src="${p.image}" alt="${p.name}" loading="lazy"
 onerror="this.style.display='none';this.parentElement.style.height='250px';this.parentElement.style.background='#eee'">
+
 <span class="badge">STREET PICK</span>
-<button class="wishlist-btn ${active?'active':''}" onclick="toggleWishlist(${index})">${active?'♥':'♡'}</button>
+
+<button class="wishlist-btn ${active?'active':''}" onclick="toggleWishlist(${index})">
+${active?'♥':'♡'}
+</button>
+
 </div>
+
 <div class="card-info">
+
 <h3>${p.name}</h3>
+
 <div class="price">₹${PRICE}</div>
+
 <select id="size${index}">
 <option value="">Choose Size</option>
-<option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+<option>XXL</option>
 </select>
-<button class="add-btn" onclick="addCart(${index})">ADD TO BAG +</button>
+
+<button class="add-btn" onclick="addCart(${index})">
+ADD TO BAG +
+</button>
+
 </div>
-</div>`;
+</div>
+
+`;
+
 }
 
 function reveal(){
+
 const observer=new IntersectionObserver(entries=>{
+
 entries.forEach(entry=>{
+
 if(entry.isIntersecting){
+
 entry.target.classList.add("show");
+
 observer.unobserve(entry.target);
+
 }
+
 });
+
 },{threshold:.05});
 
 document.querySelectorAll(".card:not(.show)").forEach(card=>observer.observe(card));
+
 }
 
 function displayProducts(){
+
 const area=document.getElementById("products");
+
 const filtered=productsData.filter(p=>
+
 (currentCategory==="All"||p.category===currentCategory)&&
+
 p.name.toLowerCase().includes(searchText)
+
 );
+
 area.innerHTML=filtered.length?
-filtered.map(productCard).join(""):"<p>No products found.</p>";
+
+filtered.map(productCard).join(""):
+
+"<p>No products found.</p>";
+
 reveal();
+
 }
 
 function filterCategory(category,button){
+
 currentCategory=category;
+
 document.querySelectorAll(".category-btn").forEach(b=>b.classList.remove("active"));
+
 button.classList.add("active");
+
 displayProducts();
+
 }
 
 document.getElementById("search").addEventListener("input",e=>{
+
 searchText=e.target.value.toLowerCase();
+
 displayProducts();
+
 });
 
 function toggleWishlist(index){
+
 if(wishlist.includes(index)){
+
 wishlist=wishlist.filter(i=>i!==index);
+
 }else{
+
 wishlist.push(index);
+
 }
+
 saveData();
+
 updateWishlist();
+
 displayProducts();
+
 }
 
 function updateWishlist(){
+
 document.getElementById("wishCount").innerText=wishlist.length;
+
 const area=document.getElementById("wishlistProducts");
+
 const items=wishlist.map(i=>productsData[i]).filter(Boolean);
+
 area.innerHTML=items.length?
-items.map(productCard).join(""):"<p style='text-align:center;grid-column:1/-1;color:#aaa'>No favourites saved yet.</p>";
+
+items.map(productCard).join(""):
+
+"<p style='text-align:center;grid-column:1/-1;color:#aaa'>No favourites saved yet.</p>";
+
 reveal();
+
 }
 
 function addCart(index){
+
 const size=document.getElementById("size"+index).value;
-if(!size){alert("Please select a size!");return;}
-cart.push({name:productsData[index].name,size:size,price:PRICE});
+
+if(!size){
+
+alert("Please select a size!");
+
+return;
+
+}
+
+cart.push({
+
+name:productsData[index].name,
+
+size:size,
+
+price:PRICE
+
+});
+
 saveData();
+
 updateCart();
+
 alert("Added to JACK CLOTHING bag!");
+
 }
 
 function removeCart(index){
+
 cart.splice(index,1);
+
 saveData();
+
 updateCart();
+
 }
 
 function updateCart(){
+
 document.getElementById("count").innerText=cart.length;
+
 const area=document.getElementById("cartitems");
+
 let total=0;
+
 if(!cart.length){
+
 area.innerHTML="Your cart is empty.";
+
 }else{
+
 area.innerHTML=cart.map((item,index)=>{
+
 total+=item.price;
-return `<div class="cart-item">
+
+return `
+
+<div class="cart-item">
+
 <strong>${item.name}</strong><br>
+
 Size: ${item.size}<br>
+
 Price: ₹${item.price}<br>
-<button class="remove" onclick="removeCart(${index})">REMOVE</button>
-</div>`;
+
+<button class="remove" onclick="removeCart(${index})">
+REMOVE
+</button>
+
+</div>
+
+`;
+
 }).join("");
+
 }
+
 document.getElementById("total").innerText="Total: ₹"+total;
+
 }
 
 function openSizeGuide(){
+
 document.getElementById("sizeModal").classList.add("active");
+
 }
+
 function closeSizeGuide(){
+
 document.getElementById("sizeModal").classList.remove("active");
+
 }
 
 function checkout(){
-if(!cart.length){alert("Your cart is empty!");return;}
+
+if(!cart.length){
+
+alert("Your cart is empty!");
+
+return;
+
+}
 
 const name=document.getElementById("customerName").value.trim();
+
 const phone=document.getElementById("customerPhone").value.trim();
+
 const address=document.getElementById("customerAddress").value.trim();
+
 const pincode=document.getElementById("customerPincode").value.trim();
 
 if(!name||!phone||!address||!pincode){
-alert("Please fill all customer details!");return;
+
+alert("Please fill all customer details!");
+
+return;
+
 }
+
 if(!/^[6-9]\d{9}$/.test(phone)){
-alert("Enter a valid mobile number!");return;
+
+alert("Enter a valid mobile number!");
+
+return;
+
 }
+
 if(!/^\d{6}$/.test(pincode)){
-alert("Enter a valid pincode!");return;
+
+alert("Enter a valid pincode!");
+
+return;
+
 }
 
 let total=0;
+
 let message="🛍️ JACK CLOTHING ORDER\n\n";
+
 message+="CUSTOMER DETAILS\n";
+
 message+="Name: "+name+"\n";
+
 message+="Mobile: "+phone+"\n";
+
 message+="Address: "+address+"\n";
+
 message+="Pincode: "+pincode+"\n\n";
+
 message+="ORDER DETAILS\n";
 
 cart.forEach((item,index)=>{
+
 message+=(index+1)+". "+item.name+
+
 " | Size: "+item.size+" | ₹"+item.price+"\n";
+
 total+=item.price;
+
 });
 
 message+="\nTotal: ₹"+total;
+
 message+="\n\nThank you for choosing JACK CLOTHING!";
 
-window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+window.open(
+
+"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),
+
+"_blank"
+
+);
+
 }
 
 window.addEventListener("scroll",()=>{
+
 document.getElementById("topBtn").classList.toggle("visible",window.scrollY>400);
+
 });
 
 function scrollToTop(){
+
 window.scrollTo({top:0,behavior:"smooth"});
+
 }
 
 displayProducts();
+
 updateCart();
+
 updateWishlist();
+
 </script>
+
 </body>
 </html>
