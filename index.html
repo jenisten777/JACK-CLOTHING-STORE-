@@ -1069,5 +1069,18 @@ document.getElementById("topBtn").classList.toggle("visible",window.scrollY>400)
   
 });  
   
-function scrollToTop(){  
-window.scrollTo({top:0,beha
+function scrollToTop(){
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+// INITIAL LOAD
+displayProducts();
+updateWishlist();
+updateCart();
+
+</script>
+</body>
+</html>
